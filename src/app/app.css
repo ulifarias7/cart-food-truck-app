@@ -1,0 +1,428 @@
+/* Variables - Blanco y Negro con toques de color */
+:host {
+  --bg-color: #ffffff;
+  --paper-bg: #fafafa;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-light: #8a8a8a;
+  --border-color: #e0e0e0;
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Colores sutiles */
+  --whatsapp-green: #303030;
+  --whatsapp-green-hover: #131313;
+  --accent-gold: #d4af37;
+  --accent-gold-light: #e8d89f;
+}
+
+/* Reset y base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-container {
+  min-height: 100vh;
+  background: var(--paper-bg);
+  padding: 1.5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: var(--text-primary);
+}
+
+/* Botón de WhatsApp - Grande y con color */
+.whatsapp-button {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 2rem;
+  background: var(--whatsapp-green);
+  color: var(--bg-color);
+  border: none;
+  border-radius: 12px;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-style: italic;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 16px rgba(6, 6, 6, 0.3);
+}
+
+.whatsapp-button:hover {
+  background: var(--whatsapp-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(50, 52, 51, 0.4);
+}
+
+.whatsapp-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(41, 42, 41, 0.3);
+}
+
+.whatsapp-button svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Contenedor del libro */
+.book-wrapper {
+  width: 100%;
+  max-width: 100%;
+  perspective: 2000px;
+  position: relative;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  transform-style: preserve-3d;
+}
+
+/* Página del libro - Estilo carta impresa */
+.page {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  box-shadow: 
+    0 4px 16px var(--shadow-light),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  padding: 2rem 1.5rem;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--transition);
+  backface-visibility: hidden;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Efecto de papel con textura sutil */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.015) 2px,
+      rgba(0, 0, 0, 0.015) 4px
+    );
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Contenido de la página */
+.page-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Encabezado elegante */
+.menu-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.menu-title {
+  font-size: 2rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-primary);
+  letter-spacing: 4px;
+  margin-bottom: 0.75rem;
+  font-family: 'Georgia', serif;
+}
+
+.title-underline {
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+  margin: 0 auto;
+}
+
+/* Sección de productos */
+.products-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+/* Item de producto - Estilo carta gastronómica */
+.product-item {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.product-name {
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  flex: 1;
+  min-width: 200px;
+  font-family: 'Georgia', serif;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent-gold);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  font-family: 'Georgia', serif;
+}
+
+.product-description {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 0.4rem;
+  font-family: 'Georgia', serif;
+}
+
+.product-category {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 0.3rem;
+  font-family: 'Georgia', serif;
+}
+
+/* Footer de página */
+.page-footer {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
+
+.page-number {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-style: italic;
+  letter-spacing: 1.5px;
+  font-family: 'Georgia', serif;
+}
+
+/* Navegación minimalista */
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 1rem;
+}
+
+.nav-arrow {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  padding: 0;
+  font-family: 'Georgia', serif;
+  flex: 1;
+  max-width: 120px;
+}
+
+.nav-arrow:hover:not(.disabled) {
+  background: var(--accent-gold-light);
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+  transform: translateX(2px);
+}
+
+.nav-arrow.nav-prev:hover:not(.disabled) {
+  transform: translateX(-2px);
+}
+
+.nav-arrow:active:not(.disabled) {
+  transform: translateX(0);
+}
+
+.nav-arrow.disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.nav-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-prev {
+  margin-right: auto;
+}
+
+.nav-next {
+  margin-left: auto;
+}
+
+/* Animación de cambio de página tipo libro */
+@keyframes pageFlip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-90deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.page.page-flip {
+  animation: pageFlip 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animación suave al cambiar contenido */
+.page-content {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design - Mobile First */
+@media (min-width: 768px) {
+  .menu-container {
+    padding: 3rem 2rem;
+    align-items: center;
+  }
+
+  .book-wrapper {
+    max-width: 600px;
+  }
+
+  .page {
+    padding: 3rem 2.5rem;
+  }
+
+  .menu-title {
+    font-size: 2.5rem;
+    letter-spacing: 6px;
+  }
+
+  .products-section {
+    gap: 2rem;
+  }
+
+  .product-item {
+    padding-bottom: 2rem;
+  }
+
+  .product-name {
+    font-size: 1.3rem;
+  }
+
+  .product-price {
+    font-size: 1.15rem;
+  }
+
+  .product-description {
+    font-size: 0.9rem;
+  }
+
+  .whatsapp-button {
+    max-width: 600px;
+    padding: 1.5rem 2.5rem;
+    font-size: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .whatsapp-button svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .navigation {
+    margin-top: 2rem;
+  }
+
+  .nav-arrow {
+    width: 50px;
+    height: 50px;
+    flex: 0;
+    max-width: 50px;
+  }
+}
+
+/* Mejoras de accesibilidad */
+.nav-arrow:focus,
+.whatsapp-button:focus {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* Efecto de profundidad sutil en la página */
+.page {
+  position: relative;
+}
+
+.page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.01) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
